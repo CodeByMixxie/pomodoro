@@ -4,31 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pomodoro</title>
-    <link rel ="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- <nav class="navbar">
-        <div class="logo-container">
-            <div class="logo-img">
-                <img src="logo.png">
-            </div>
-            
-            <div class="logo-text">
-                <h1>Pomodoro</h1>
-            </div>
-        </div>
-    </nav> -->
-
     <main>
-        <h2 id="display">00:00</h2>
-        <div class="buttons">
-            <button id="start">Start</button>
-            <button id="pause">Pause</button>
-            <button id="reset">Reset</button>
-            <button id="lap">Lap</button>
-        </div>
-        <ul id="laps"></ul>
+        <section id="stopwatch">
+            <h1>Stopwatch</h1>
+            <h2 id="sw-display">00:00</h2>
+            <div class="buttons">
+                <button id="sw-start">Start</button>
+                <button id="sw-pause">Pause</button>
+                <button id="sw-reset">Reset</button>
+                <button id="sw-lap">Lap</button>
+            </div>
+            <ul id="sw-laps"></ul>
+        </section>
+
+        <section id="timer">
+            <h1>Timer</h1>
+            <h2 id="timer-display">05:00</h2>
+            <input type="number" id="timer-minutes" min="1" value="5">
+            <div class="buttons">
+                <button id="timer-start">Start</button>
+                <button id="timer-pause">Pause</button>
+                <button id="timer-reset">Reset</button>
+            </div>
+        </section>
     </main>
 
     <script src="script.js"></script>
