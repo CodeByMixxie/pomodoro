@@ -39,7 +39,8 @@ resetbtn.addEventListener(("click"), function() {
     savedTime = 0;
     elapsed = 0;
     startbtn.textContent = "Start";
-    display.textContent = `00:00`
+    display.textContent = `00:00`;
+    lapList.textContent = "";
 })
 
 lapbtn.addEventListener(("click"), function(){
