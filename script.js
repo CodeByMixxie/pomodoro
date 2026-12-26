@@ -1,16 +1,25 @@
 let display = document.getElementById("display");
 let startbtn = document.getElementById("start");
+let pausebtn = document.getElementById("pause");
+let savedTime = 0;
+let elapsed = 0;
 let intervalId = null;
 startbtn.addEventListener(("click"), function() {
     if(intervalId != null){
         return; 
     }
-    const startTime = Date.now();
+    const startTime = Date.now() - savedTime;
     intervalId = setInterval(() => {
-        let elapsed = Date.now() - startTime;
+        elapsed = Date.now() - startTime;
         let totalSeconds = Math.floor(elapsed/1000);
         let minutes = Math.floor(totalSeconds/60);
         let seconds = totalSeconds % 60;
         display.textContent = `${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`
-    }, 1000);
+    }, 100);
+})
+
+pausebtn.addEventListener(("click"), function() {
+    clearInterval(intervalId);
+    intervalId = null;
+    savedTime = elapsed;
 })
