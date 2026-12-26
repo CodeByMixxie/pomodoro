@@ -30,6 +30,7 @@ pausebtn.addEventListener(("click"), function() {
     intervalId = null;
     savedTime = elapsed;
     startbtn.textContent = "Resume";
+    lapList.textContent = "";
 })
 
 resetbtn.addEventListener(("click"), function() {
@@ -42,7 +43,8 @@ resetbtn.addEventListener(("click"), function() {
 })
 
 lapbtn.addEventListener(("click"), function(){
+    if (intervalId === null) return;
     let laps = document.createElement("li");
-    laps.textContent = display.textContent;
     lapList.appendChild(laps);
+    laps.textContent = `Lap ${lapList.children.length}: ${display.textContent}`;
 })
