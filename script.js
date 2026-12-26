@@ -2,6 +2,8 @@ let display = document.getElementById("display");
 let startbtn = document.getElementById("start");
 let pausebtn = document.getElementById("pause");
 let resetbtn = document.getElementById("reset");
+let lapbtn = document.getElementById("lap");
+let lapList = document.getElementById("laps");
 
 let savedTime = 0;
 let elapsed = 0;
@@ -37,4 +39,10 @@ resetbtn.addEventListener(("click"), function() {
     elapsed = 0;
     startbtn.textContent = "Start";
     display.textContent = `00:00`
+})
+
+lapbtn.addEventListener(("click"), function(){
+    let laps = document.createElement("li");
+    laps.textContent = display.textContent;
+    lapList.appendChild(laps);
 })
