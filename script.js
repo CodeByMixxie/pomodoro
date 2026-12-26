@@ -1,3 +1,4 @@
+//stopwatch
 let display = document.getElementById("sw-display");
 let startbtn = document.getElementById("sw-start");
 let pausebtn = document.getElementById("sw-pause");
@@ -45,4 +46,32 @@ lapbtn.addEventListener("click", function() {
     let lapItem = document.createElement("li");
     lapList.appendChild(lapItem);
     lapItem.textContent = `Lap ${lapList.children.length}: ${display.textContent}`;
+});
+
+//timer
+//timer
+let timerdisplay = document.getElementById("timer-display");
+let timerstartbtn = document.getElementById("timer-start");
+let timerId = null;
+
+timerstartbtn.addEventListener("click", function() {
+    if (timerId !== null) return;
+
+    const startTime = Date.now();
+    let timerMinutes = Number(document.getElementById("timer-minutes").value);
+    let timerms = timerMinutes * 60000;
+
+    timerId = setInterval(() => {
+        let remaining = timerms - (Date.now() - startTime);
+        if (remaining <= 0) {
+            remaining = 0;
+            clearInterval(timerId);
+            timerId = null;
+        }
+
+        let totalSeconds = Math.ceil(remaining / 1000);
+        let minutes = Math.floor(totalSeconds / 60);
+        let seconds = totalSeconds % 60;
+        timerdisplay.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    }, 100);
 });

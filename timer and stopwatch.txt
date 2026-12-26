@@ -1,3 +1,2 @@
 timer and stopwatch 
 start,pause, reset, 25 by 5 pomodoro cycle, lap times, beep when time ends and count of sessions per day 
-
