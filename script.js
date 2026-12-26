@@ -8,6 +8,7 @@ startbtn.addEventListener(("click"), function() {
     if(intervalId != null){
         return; 
     }
+    startbtn.textContent = "Start";
     const startTime = Date.now() - savedTime;
     intervalId = setInterval(() => {
         elapsed = Date.now() - startTime;
@@ -19,7 +20,9 @@ startbtn.addEventListener(("click"), function() {
 })
 
 pausebtn.addEventListener(("click"), function() {
+    if (intervalId === null) return;
     clearInterval(intervalId);
     intervalId = null;
     savedTime = elapsed;
+    startbtn.textContent = "Resume";
 })
