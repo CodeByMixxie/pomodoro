@@ -1,9 +1,12 @@
 let display = document.getElementById("display");
 let startbtn = document.getElementById("start");
 let pausebtn = document.getElementById("pause");
+let resetbtn = document.getElementById("reset");
+
 let savedTime = 0;
 let elapsed = 0;
 let intervalId = null;
+
 startbtn.addEventListener(("click"), function() {
     if(intervalId != null){
         return; 
@@ -25,4 +28,13 @@ pausebtn.addEventListener(("click"), function() {
     intervalId = null;
     savedTime = elapsed;
     startbtn.textContent = "Resume";
+})
+
+resetbtn.addEventListener(("click"), function() {
+    clearInterval(intervalId);
+    intervalId = null;
+    savedTime = 0;
+    elapsed = 0;
+    startbtn.textContent = "Start";
+    display.textContent = `00:00`
 })
