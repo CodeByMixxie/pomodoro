@@ -12,3 +12,7 @@ main, section {
 #sw-display, #timer-display {
     font-size: 60px;
 }
+
+.time-inputs input {
+    width: 60px;
+}

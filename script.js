@@ -73,7 +73,9 @@ timerstartbtn.addEventListener("click", function() {
 
     const startTime = Date.now() - timerSaved;
     let timerMinutes = Number(document.getElementById("timer-minutes").value);
-    let timerms = timerMinutes * 60000;
+    let timerSeconds = Number(document.getElementById("timer-seconds").value);
+    let timerms = (timerMinutes * 60 + timerSeconds) * 1000;
+    if (timerms === 0) return;
 
     timerId = setInterval(() => {
         timerElapsed = Date.now() - startTime;
@@ -107,6 +109,7 @@ timerResetBtn.addEventListener("click", function() {
     timerSaved = 0;
     timerElapsed = 0;
     let mins = Number(document.getElementById("timer-minutes").value);
-    timerdisplay.textContent = `${String(mins).padStart(2, "0")}:00`;
+    let secs = Number(document.getElementById("timer-seconds").value);
+    timerdisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
     timerstartbtn.textContent = "Start";   // 👈 new line
 });

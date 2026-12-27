@@ -24,7 +24,10 @@
         <section id="timer">
             <h1>Timer</h1>
             <h2 id="timer-display">05:00</h2>
-            <input type="number" id="timer-minutes" min="1" value="5">
+            <div class="time-inputs">
+                <label>Min <input type="number" id="timer-minutes" min="0" value="5"></label>
+                <label>Sec <input type="number" id="timer-seconds" min="0" max="59" value="0"></label>
+            </div>
             <div class="buttons">
                 <button id="timer-start">Start</button>
                 <button id="timer-pause">Pause</button>
