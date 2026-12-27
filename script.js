@@ -56,9 +56,19 @@ let timerPauseBtn = document.getElementById("timer-pause");
 let timerSaved = 0;
 let timerElapsed = 0;
 let timerResetBtn = document.getElementById("timer-reset");
+let audioCtx = null;
+
+function beep() {
+    const osc = audioCtx.createOscillator();
+    osc.frequency.value = 880;
+    osc.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.5);
+}
 
 timerstartbtn.addEventListener("click", function() {
     if (timerId !== null) return;
+    if (audioCtx === null) audioCtx = new AudioContext();
     timerstartbtn.textContent = "Start";
 
     const startTime = Date.now() - timerSaved;
@@ -73,6 +83,7 @@ timerstartbtn.addEventListener("click", function() {
             clearInterval(timerId);
             timerId = null;
             timerSaved = 0;
+            beep();
         }
 
         let totalSeconds = Math.ceil(remaining / 1000);
