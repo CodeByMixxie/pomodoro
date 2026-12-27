@@ -49,24 +49,30 @@ lapbtn.addEventListener("click", function() {
 });
 
 //timer
-//timer
 let timerdisplay = document.getElementById("timer-display");
 let timerstartbtn = document.getElementById("timer-start");
 let timerId = null;
+let timerPauseBtn = document.getElementById("timer-pause");
+let timerSaved = 0;
+let timerElapsed = 0;
+let timerResetBtn = document.getElementById("timer-reset");
 
 timerstartbtn.addEventListener("click", function() {
     if (timerId !== null) return;
+    timerstartbtn.textContent = "Start";
 
-    const startTime = Date.now();
+    const startTime = Date.now() - timerSaved;
     let timerMinutes = Number(document.getElementById("timer-minutes").value);
     let timerms = timerMinutes * 60000;
 
     timerId = setInterval(() => {
-        let remaining = timerms - (Date.now() - startTime);
+        timerElapsed = Date.now() - startTime;
+        let remaining = timerms - timerElapsed;
         if (remaining <= 0) {
             remaining = 0;
             clearInterval(timerId);
             timerId = null;
+            timerSaved = 0;
         }
 
         let totalSeconds = Math.ceil(remaining / 1000);
@@ -74,4 +80,22 @@ timerstartbtn.addEventListener("click", function() {
         let seconds = totalSeconds % 60;
         timerdisplay.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
     }, 100);
+});
+
+timerPauseBtn.addEventListener(("click"), function() {
+    if (timerId === null) return;
+    clearInterval(timerId);
+    timerId = null;
+    timerSaved = timerElapsed;
+    timerstartbtn.textContent = "Resume";
+})
+
+timerResetBtn.addEventListener("click", function() {
+    clearInterval(timerId);
+    timerId = null;
+    timerSaved = 0;
+    timerElapsed = 0;
+    let mins = Number(document.getElementById("timer-minutes").value);
+    timerdisplay.textContent = `${String(mins).padStart(2, "0")}:00`;
+    timerstartbtn.textContent = "Start";   // 👈 new line
 });
