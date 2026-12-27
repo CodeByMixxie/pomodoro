@@ -123,8 +123,8 @@ let preset = document.getElementById("pomo-reset");
 let pId = null;
 let pSaved = 0;
 let pElapsed = 0;
-const WORK = 10;    
-const BREAK = 5;    
+const WORK = 25 * 60;    
+const BREAK = 5 * 60;    
 let isWork = true;  
 pstart.addEventListener("click", function() {
     if (pId !== null) return;
@@ -140,8 +140,10 @@ pstart.addEventListener("click", function() {
 
         if (remaining <= 0) {
             beep();
-            if(isWork){
+            if (isWork) {
+                sessions = Number(localStorage.getItem(todayKey()));
                 sessions += 1;
+                localStorage.setItem(todayKey(), sessions); 
                 psession.textContent = sessions;
             }
             isWork = !isWork;
@@ -180,4 +182,10 @@ preset.addEventListener(("click"), function() {
 
 //sessions
 let psession = document.getElementById("pomo-count");
-let sessions = 0;
+
+function todayKey() {
+    return "sessions " + new Date().toDateString();
+}
+
+let sessions = Number(localStorage.getItem(todayKey()));
+psession.textContent = sessions;   // shows saved count on load
