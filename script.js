@@ -140,6 +140,10 @@ pstart.addEventListener("click", function() {
 
         if (remaining <= 0) {
             beep();
+            if(isWork){
+                sessions += 1;
+                psession.textContent = sessions;
+            }
             isWork = !isWork;
             pmode.textContent = isWork ? "Focus" : "Break"; 
             startTime = Date.now();
@@ -154,9 +158,26 @@ pstart.addEventListener("click", function() {
 });
 
 pstop.addEventListener("click", function() {
-    if (!isWork) return;
+    if (pId === null) return;
     clearInterval(pId);
     pId = null;
     pSaved = pElapsed;
     pstart.textContent = "Resume";
 });
+
+preset.addEventListener(("click"), function() {
+    clearInterval(pId);
+    pId = null;
+    pSaved = 0;
+    pElapsed = 0;
+    pmode.textContent = "Focus";
+    isWork = true;
+    let mins = Math.floor(WORK / 60);
+    let secs = WORK % 60;
+    pdisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    pstart.textContent = "Start";
+})
+
+//sessions
+let psession = document.getElementById("pomo-count");
+let sessions = 0;
