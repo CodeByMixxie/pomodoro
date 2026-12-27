@@ -193,6 +193,9 @@ psession.textContent = sessions;
 //tabs
 document.querySelectorAll(".tabs button").forEach(tab => {
     tab.addEventListener("click", () => {
+        document.querySelectorAll(".tabs button").forEach(button => {
+            button.classList.toggle("active", button === tab);
+        });
         document.querySelectorAll("section").forEach(section => {
             section.hidden = section.id !== tab.dataset.tab;
         });
