@@ -188,4 +188,13 @@ function todayKey() {
 }
 
 let sessions = Number(localStorage.getItem(todayKey()));
-psession.textContent = sessions;   // shows saved count on load
+psession.textContent = sessions;  
+
+//tabs
+document.querySelectorAll(".tabs button").forEach(tab => {
+    tab.addEventListener("click", () => {
+        document.querySelectorAll("section").forEach(section => {
+            section.hidden = section.id !== tab.dataset.tab;
+        });
+    });
+});

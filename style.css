@@ -3,6 +3,10 @@ body {
     color: #EE6E4D;
 }
 
+section[hidden] {
+    display: none;
+}
+
 main, section {
     display: flex;
     flex-direction: column;
