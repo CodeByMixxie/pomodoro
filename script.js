@@ -198,3 +198,13 @@ document.querySelectorAll(".tabs button").forEach(tab => {
         });
     });
 });
+
+//clock
+let clockDisplay = document.getElementById("clock-display");
+
+function updateClock() {
+    clockDisplay.textContent = new Date().toLocaleTimeString();
+}
+
+updateClock();                   
+setInterval(updateClock, 1000);   

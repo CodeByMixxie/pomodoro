@@ -13,7 +13,7 @@ main, section {
     align-items: center;
 }
 
-#sw-display, #timer-display #pomo-display{
+#sw-display, #timer-display, #pomo-display, #clock-display {
     font-size: 60px;
 }
 
