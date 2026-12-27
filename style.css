@@ -9,7 +9,7 @@ main, section {
     align-items: center;
 }
 
-#sw-display, #timer-display {
+#sw-display, #timer-display #pomo-display{
     font-size: 60px;
 }
 

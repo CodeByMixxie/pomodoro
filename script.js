@@ -113,3 +113,50 @@ timerResetBtn.addEventListener("click", function() {
     timerdisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
     timerstartbtn.textContent = "Start";   // 👈 new line
 });
+
+//pomodoro
+let pmode = document.getElementById("pomo-mode");
+let pdisplay = document.getElementById("pomo-display");
+let pstart = document.getElementById("pomo-start");
+let pstop = document.getElementById("pomo-pause");
+let preset = document.getElementById("pomo-reset");
+let pId = null;
+let pSaved = 0;
+let pElapsed = 0;
+const WORK = 10;    
+const BREAK = 5;    
+let isWork = true;  
+pstart.addEventListener("click", function() {
+    if (pId !== null) return;
+    pstart.textContent = "Start";
+    if (audioCtx === null) audioCtx = new AudioContext();
+
+    let startTime = Date.now() - pSaved;   // let, because it changes
+
+    pId = setInterval(() => {
+        let duration = (isWork ? WORK : BREAK) * 1000;
+        pElapsed = Date.now() - startTime;
+        let remaining = duration - pElapsed;
+
+        if (remaining <= 0) {
+            beep();
+            isWork = !isWork;
+            pmode.textContent = isWork ? "Focus" : "Break"; 
+            startTime = Date.now();
+            remaining = (isWork ? WORK : BREAK) * 1000;
+        }
+
+        let totalSeconds = Math.ceil(remaining / 1000);
+        let minutes = Math.floor(totalSeconds / 60);
+        let seconds = totalSeconds % 60;
+        pdisplay.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    }, 100);
+});
+
+pstop.addEventListener("click", function() {
+    if (!isWork) return;
+    clearInterval(pId);
+    pId = null;
+    pSaved = pElapsed;
+    pstart.textContent = "Resume";
+});
